@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Residences &amp; Matrix — VASTRA Architectural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Residences Matrix Inquiry"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 16px;
+              align-items: end;
+              margin-bottom: 28px;
+            "
+          >
+            <div>
+              <div class="eyebrow">Live Availability</div>
+              <h1
+                class="display-title"
+                style="font-size: clamp(2.2rem, 5vw, 3.6rem)"
+              >
+                14-Floor Matrix
+              </h1>
+            </div>
+            <select
+              class="field"
+              data-tower-select
+              style="width: auto; min-width: 280px"
+              aria-label="Select tower"
+            ></select>
+          </div>
+
+          <div class="grid-2" style="align-items: start">
+            <div data-floor-grid style="display: grid; gap: 8px"></div>
+            <div class="card" style="padding: 28px" data-floor-detail></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Capital Projection</div>
+          <h2
+            class="display-title"
+            style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 28px"
+          >
+            5-Year ROI Estimator
+          </h2>
+          <div class="grid-2" style="align-items: center">
+            <form class="form-grid" data-roi-form>
+              <label>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <span>Base Investment</span>
+                  <span class="mono" data-val-investment>₹3.4 Cr</span>
+                </div>
+                <input
+                  type="range"
+                  name="investment"
+                  min="2"
+                  max="10"
+                  step="0.2"
+                  value="3.4"
+                  style="width: 100%; accent-color: #d48a5a"
+                />
+              </label>
+              <label>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <span>Expected Annual Appreciation</span>
+                  <span class="mono" data-val-growth>12% / yr</span>
+                </div>
+                <input
+                  type="range"
+                  name="growth"
+                  min="6"
+                  max="20"
+                  step="1"
+                  value="12"
+                  style="width: 100%; accent-color: #d48a5a"
+                />
+              </label>
+              <label>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 6px;
+                  "
+                >
+                  <span>Holding Horizon</span>
+                  <span class="mono" data-val-years>5 yrs</span>
+                </div>
+                <input
+                  type="range"
+                  name="years"
+                  min="3"
+                  max="10"
+                  step="1"
+                  value="5"
+                  style="width: 100%; accent-color: #d48a5a"
+                />
+              </label>
+            </form>
+
+            <div class="card" style="padding: 28px">
+              <div
+                class="grid-2"
+                data-roi-summary
+                style="margin-bottom: 18px"
+              ></div>
+              <div data-roi-chart></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      data-viewing-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <h3 id="modal-title" class="display-title" style="font-size: 1.5rem">
+            Reserve / Inquire
+          </h3>
+          <button
+            type="button"
+            class="btn"
+            data-close-viewing
+            style="padding: 6px 10px"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="form-grid" data-vastra-form>
+          <input
+            type="hidden"
+            name="subject"
+            value="Floor Matrix Hold Request — Vastra Architectural"
+          />
+          <input
+            class="field"
+            type="text"
+            name="project"
+            placeholder="Tower / Floor"
+            readonly
+          />
+          <input
+            class="field"
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required
+          />
+          <input
+            class="field"
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            class="field"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/roi.js"></script>
+    <script src="js/forms.js"></script>
+  </body>
+</html>

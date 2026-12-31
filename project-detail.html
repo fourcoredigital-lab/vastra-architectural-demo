@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Monograph — VASTRA Architectural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Project Monograph"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container" id="monograph-root"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      data-viewing-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <h3 id="modal-title" class="display-title" style="font-size: 1.5rem">
+            Private Viewing
+          </h3>
+          <button
+            type="button"
+            class="btn"
+            data-close-viewing
+            style="padding: 6px 10px"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="form-grid" data-vastra-form>
+          <input
+            type="hidden"
+            name="subject"
+            value="New Project Monograph Inquiry — Vastra Architectural"
+          />
+          <input
+            class="field"
+            type="text"
+            name="project"
+            placeholder="Project"
+            readonly
+          />
+          <input
+            class="field"
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required
+          />
+          <input
+            class="field"
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            class="field"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const project =
+        VASTRA_DATA.projects.find((p) => p.id === id) ||
+        VASTRA_DATA.projects[0];
+      document.title = `${project.title} — VASTRA Architectural`;
+
+      document.getElementById("monograph-root").innerHTML = `
+      <a href="projects.html" class="btn" style="margin-bottom: 24px;">← Back to Projects</a>
+      <div class="grid-2" style="align-items: center;">
+        <div>
+          <div class="eyebrow">${project.category} · ${project.status} · ${project.year}</div>
+          <h1 class="display-title" style="font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 16px;">${project.title}</h1>
+          <p style="color: var(--text-stone); margin-bottom: 20px;">${project.summary}</p>
+          <p class="mono" style="margin-bottom: 20px; color: var(--accent-copper);">
+            ${project.location} · ${project.floors} Floors · ${project.areaSqFt} · ${project.priceLabel}
+          </p>
+          <ul style="list-style: none; display: grid; gap: 8px; margin-bottom: 28px; color: var(--text-alabaster);">
+            ${project.specs.map((s) => `<li style="border-left: 2px solid var(--accent-copper); padding-left: 12px;">${s}</li>`).join("")}
+          </ul>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="button" class="btn btn-primary" data-open-viewing data-project="${project.title}">Schedule Private Viewing</button>
+            <a href="residences.html" class="btn">Check Live Floor Matrix</a>
+          </div>
+        </div>
+        <div class="card">
+          <img src="${project.image}" alt="${project.title}" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" />
+        </div>
+      </div>
+    `;
+    </script>
+  </body>
+</html>

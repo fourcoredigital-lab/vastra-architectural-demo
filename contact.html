@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Lounge — VASTRA Architectural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Private Lounge Visit"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container grid-2" style="align-items: start">
+          <div>
+            <div class="eyebrow">Private Lounge</div>
+            <h1
+              class="display-title"
+              style="font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 18px"
+            >
+              Schedule a Consultation
+            </h1>
+            <p style="color: var(--text-stone); margin-bottom: 24px">
+              Visit our material gallery by appointment to inspect stone
+              samples, floor plates, and custom finishing options.
+            </p>
+            <div class="card" style="padding: 24px; display: grid; gap: 10px">
+              <div>
+                <strong class="mono" style="color: var(--accent-copper)"
+                  >Address:</strong
+                >
+                Kalawad Road, Rajkot, Gujarat
+              </div>
+              <div>
+                <strong class="mono" style="color: var(--accent-copper)"
+                  >Hours:</strong
+                >
+                Mon–Sat · 10:00 AM – 7:00 PM IST
+              </div>
+              <div>
+                <strong class="mono" style="color: var(--accent-copper)"
+                  >Email:</strong
+                >
+                fourcoredigital@gmail.com
+              </div>
+            </div>
+          </div>
+
+          <form class="card form-grid" style="padding: 28px" data-vastra-form>
+            <input
+              type="hidden"
+              name="subject"
+              value="New Consultation Inquiry — Vastra Architectural"
+            />
+            <input
+              class="field"
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              required
+            />
+            <input
+              class="field"
+              type="tel"
+              name="phone"
+              placeholder="Phone Number"
+              required
+            />
+            <input
+              class="field"
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+            <select class="field" name="project">
+              <option value="Obsidian Crest">
+                Obsidian Crest — Sky Residences
+              </option>
+              <option value="Copper Monolith">
+                Copper Monolith — Commercial
+              </option>
+              <option value="Courtyard Atelier">
+                Courtyard Atelier — Penthouses
+              </option>
+            </select>
+            <textarea
+              class="field"
+              name="message"
+              rows="4"
+              placeholder="Tell us your preferred floor, timeline, or budget"
+            ></textarea>
+            <button type="submit" class="btn btn-primary">
+              Send Consultation Request
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+  </body>
+</html>

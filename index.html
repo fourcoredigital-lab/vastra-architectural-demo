@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VASTRA Architectural — Brutalist Luxury Residences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Private Lounge Visit"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="section hero">
+        <div class="container">
+          <div class="eyebrow">Rajkot · Obsidian &amp; Copper Monograph</div>
+          <h1
+            class="display-title"
+            style="
+              font-size: clamp(2.6rem, 6.8vw, 5.4rem);
+              max-width: 14ch;
+              margin-bottom: 24px;
+            "
+          >
+            Monolithic
+            <span class="serif-italic" style="color: var(--accent-copper)"
+              >Architecture</span
+            >
+            Built to Outlast
+          </h1>
+          <p
+            style="
+              color: var(--text-alabaster);
+              max-width: 58ch;
+              font-size: 1.05rem;
+              margin-bottom: 32px;
+            "
+          >
+            Board-formed concrete sky villas, column-free commercial towers, and
+            sculpted limestone penthouses engineered for Saurashtra's climate.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <a href="residences.html" class="btn btn-primary"
+              >Explore 14-Floor Matrix</a
+            >
+            <a href="projects.html" class="btn">View Portfolio</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>OBSIDIAN CREST — KALAWAD ROAD</span>
+          <span>•</span>
+          <span>COPPER MONOLITH — 150 FT RING ROAD</span>
+          <span>•</span>
+          <span>COURTYARD ATELIER — UNIVERSITY ROAD</span>
+          <span>•</span>
+          <span>14-FLOOR LIVE AVAILABILITY MATRIX</span>
+          <span>•</span>
+          <span>OBSIDIAN CREST — KALAWAD ROAD</span>
+          <span>•</span>
+          <span>COPPER MONOLITH — 150 FT RING ROAD</span>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: end;
+              gap: 16px;
+              flex-wrap: wrap;
+              margin-bottom: 32px;
+            "
+          >
+            <div>
+              <div class="eyebrow">Selected Works</div>
+              <h2
+                class="display-title"
+                style="font-size: clamp(2rem, 4vw, 3rem)"
+              >
+                Flagship Portfolio
+              </h2>
+            </div>
+            <a href="projects.html" class="btn">All Projects →</a>
+          </div>
+          <div class="grid-3" id="featured-projects"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Precision Execution</div>
+          <h2
+            class="display-title"
+            style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px"
+          >
+            Blueprint vs. Reality
+          </h2>
+          <p
+            style="
+              color: var(--text-stone);
+              margin-bottom: 24px;
+              max-width: 60ch;
+            "
+          >
+            Drag the copper divider across the elevation to compare the
+            architectural CAD blueprint with the completed facade.
+          </p>
+
+          <div
+            data-split-slider
+            style="
+              position: relative;
+              aspect-ratio: 16 / 9;
+              overflow: hidden;
+              border: 1px solid var(--border-hairline);
+              background: var(--bg-elevated);
+              user-select: none;
+              touch-action: none;
+            "
+          >
+            <img
+              src="assets/images/obsidian-crest.jpg"
+              alt="Completed Obsidian Crest facade"
+              style="
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+              "
+            />
+            <div
+              data-split-overlay
+              style="position: absolute; inset: 0; clip-path: inset(0 50% 0 0)"
+            >
+              <img
+                src="assets/images/obsidian-crest-blueprint.jpg"
+                alt="Architectural CAD blueprint"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  filter: contrast(1.1) grayscale(1);
+                "
+              />
+            </div>
+            <div
+              data-split-handle
+              style="
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 2px;
+                background: var(--accent-copper);
+                cursor: ew-resize;
+              "
+            >
+              <span
+                style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  padding: 6px 10px;
+                  background: var(--bg-obsidian);
+                  border: 1px solid var(--accent-copper);
+                  font-family: var(--font-mono);
+                  font-size: 0.7rem;
+                  color: var(--accent-copper);
+                "
+                >DRAG</span
+              >
+            </div>
+          </div>
+          <input
+            type="range"
+            min="4"
+            max="96"
+            value="50"
+            data-split-range
+            aria-label="Blueprint versus reality slider"
+            style="width: 100%; margin-top: 14px; accent-color: #d48a5a"
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <div>
+          <div
+            class="brand"
+            style="color: var(--text-alabaster); margin-bottom: 6px"
+          >
+            VASTRA<span style="color: var(--accent-copper)">.</span>
+          </div>
+          <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        </div>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      data-viewing-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <h3 id="modal-title" class="display-title" style="font-size: 1.5rem">
+            Private Viewing
+          </h3>
+          <button
+            type="button"
+            class="btn"
+            data-close-viewing
+            style="padding: 6px 10px"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="form-grid" data-vastra-form>
+          <input
+            type="hidden"
+            name="subject"
+            value="New Private Viewing Request — Vastra Architectural"
+          />
+          <input
+            class="field"
+            type="text"
+            name="project"
+            placeholder="Project / Floor"
+            readonly
+          />
+          <input
+            class="field"
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required
+          />
+          <input
+            class="field"
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            class="field"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <textarea
+            class="field"
+            name="message"
+            rows="3"
+            placeholder="Preferred date or notes"
+          ></textarea>
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/forms.js"></script>
+    <script>
+      const wrap = document.getElementById("featured-projects");
+      if (wrap && typeof VASTRA_DATA !== "undefined") {
+        wrap.innerHTML = VASTRA_DATA.projects
+          .map(
+            (p) => `
+          <article class="card">
+            <div class="card-media"><img src="${p.image}" alt="${p.title}" /></div>
+            <div class="card-body">
+              <div class="card-meta"><span>${p.category}</span><span>${p.status}</span></div>
+              <h3 class="display-title" style="font-size: 1.4rem;">${p.title}</h3>
+              <p style="color: var(--text-stone); font-size: 0.9rem;">${p.summary}</p>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px;">
+                <span class="mono">${p.priceLabel}</span>
+                <a href="project-detail.html?id=${p.id}" class="btn">Monograph →</a>
+              </div>
+            </div>
+          </article>
+        `,
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>

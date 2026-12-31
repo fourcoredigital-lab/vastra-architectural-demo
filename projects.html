@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — VASTRA Architectural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Portfolio Inquiry"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Directory</div>
+          <h1
+            class="display-title"
+            style="font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 24px"
+          >
+            Architectural Portfolio
+          </h1>
+
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 32px;
+            "
+          >
+            <div
+              style="display: flex; flex-wrap: wrap; gap: 10px"
+              id="filter-bar"
+            >
+              <button type="button" class="btn btn-primary" data-filter="All">
+                All
+              </button>
+              <button type="button" class="btn" data-filter="Sky Residences">
+                Sky Residences
+              </button>
+              <button type="button" class="btn" data-filter="Commercial">
+                Commercial
+              </button>
+              <button type="button" class="btn" data-filter="Penthouses">
+                Penthouses
+              </button>
+            </div>
+            <select
+              id="sort-select"
+              class="field"
+              style="width: auto; min-width: 190px"
+            >
+              <option value="year-desc">Newest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+
+          <div class="grid-3" id="portfolio-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      data-viewing-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <h3 id="modal-title" class="display-title" style="font-size: 1.5rem">
+            Private Viewing
+          </h3>
+          <button
+            type="button"
+            class="btn"
+            data-close-viewing
+            style="padding: 6px 10px"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="form-grid" data-vastra-form>
+          <input
+            type="hidden"
+            name="subject"
+            value="New Portfolio Viewing Request — Vastra Architectural"
+          />
+          <input
+            class="field"
+            type="text"
+            name="project"
+            placeholder="Project"
+            readonly
+          />
+          <input
+            class="field"
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required
+          />
+          <input
+            class="field"
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            class="field"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+    <script>
+      const grid = document.getElementById("portfolio-grid");
+      const filterBar = document.getElementById("filter-bar");
+      const sortSelect = document.getElementById("sort-select");
+      let activeCategory = "All";
+
+      function renderPortfolio() {
+        let list = [...VASTRA_DATA.projects];
+        if (activeCategory !== "All") {
+          list = list.filter((p) => p.category === activeCategory);
+        }
+        const mode = sortSelect.value;
+        if (mode === "price-asc") list.sort((a, b) => a.priceCr - b.priceCr);
+        if (mode === "price-desc") list.sort((a, b) => b.priceCr - a.priceCr);
+        if (mode === "year-desc") list.sort((a, b) => b.year - a.year);
+
+        grid.innerHTML = list
+          .map(
+            (p) => `
+          <article class="card">
+            <div class="card-media"><img src="${p.image}" alt="${p.title}" /></div>
+            <div class="card-body">
+              <div class="card-meta"><span>${p.category} · ${p.year}</span><span>${p.status}</span></div>
+              <h2 class="display-title" style="font-size: 1.45rem;">${p.title}</h2>
+              <p style="color: var(--text-stone); font-size: 0.9rem;">${p.location} ·${p.areaSqFt}</p>
+              <p style="color: var(--text-stone); font-size: 0.9rem;">${p.summary}</p>
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 12px;">
+                <span class="mono">${p.priceLabel}</span>
+                <a href="project-detail.html?id=${p.id}" class="btn">Open Monograph →</a>
+              </div>
+            </div>
+          </article>
+        `,
+          )
+          .join("");
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeCategory = btn.dataset.filter;
+        filterBar
+          .querySelectorAll("button")
+          .forEach((b) => b.classList.remove("btn-primary"));
+        btn.classList.add("btn-primary");
+        renderPortfolio();
+      });
+
+      sortSelect.addEventListener("change", renderPortfolio);
+      renderPortfolio();
+    </script>
+  </body>
+</html>

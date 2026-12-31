@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio — VASTRA Architectural</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand"
+          >VASTRA<span style="color: var(--accent-copper)">.</span></a
+        >
+        <ul class="nav-links" data-nav-links>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="residences.html">Residences</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta">
+          <span class="ist-clock" data-ist-clock>IST --:--:--</span>
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-viewing
+            data-project="Studio Consultation"
+          >
+            Book Viewing
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Practice &amp; Ethos</div>
+          <h1
+            class="display-title"
+            style="
+              font-size: clamp(2.4rem, 5vw, 4.2rem);
+              max-width: 16ch;
+              margin-bottom: 24px;
+            "
+          >
+            Material
+            <span class="serif-italic" style="color: var(--accent-copper)"
+              >Honesty</span
+            >
+            Over Ornament
+          </h1>
+          <p
+            style="
+              color: var(--text-stone);
+              max-width: 65ch;
+              font-size: 1.05rem;
+            "
+          >
+            Founded in Rajkot, VASTRA Architectural approaches residential
+            towers and commercial landmarks as enduring civic sculptures—pairing
+            exposed concrete, burnished copper, and passive solar shading.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid-3">
+          <div class="card" style="padding: 28px">
+            <div class="eyebrow">01 · Structure</div>
+            <h2
+              class="display-title"
+              style="font-size: 1.5rem; margin-bottom: 10px"
+            >
+              18+ Landmarks
+            </h2>
+            <p style="color: var(--text-stone)">
+              Delivered across Kalawad Road, 150 Ft Ring Road, and University
+              Road.
+            </p>
+          </div>
+          <div class="card" style="padding: 28px">
+            <div class="eyebrow">02 · Craft</div>
+            <h2
+              class="display-title"
+              style="font-size: 1.5rem; margin-bottom: 10px"
+            >
+              1.4M Sq.Ft
+            </h2>
+            <p style="color: var(--text-stone)">
+              High-craft residential sky villas and column-free commercial
+              plates.
+            </p>
+          </div>
+          <div class="card" style="padding: 28px">
+            <div class="eyebrow">03 · Recognition</div>
+            <h2
+              class="display-title"
+              style="font-size: 1.5rem; margin-bottom: 10px"
+            >
+              6 Design Awards
+            </h2>
+            <p style="color: var(--text-stone)">
+              Honored for brutalist luxury craft and climate-responsive
+              envelopes.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div
+        class="container"
+        style="
+          display: flex;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 16px;
+        "
+      >
+        <p>Kalawad Road, Rajkot, Gujarat · Crafted by FourCore Digital</p>
+        <div class="mono">© 2026 VASTRA Architectural</div>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      data-viewing-modal
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-panel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+          "
+        >
+          <h3 id="modal-title" class="display-title" style="font-size: 1.5rem">
+            Studio Consultation
+          </h3>
+          <button
+            type="button"
+            class="btn"
+            data-close-viewing
+            style="padding: 6px 10px"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="form-grid" data-vastra-form>
+          <input
+            type="hidden"
+            name="subject"
+            value="Studio Consultation — Vastra Architectural"
+          />
+          <input
+            class="field"
+            type="text"
+            name="project"
+            placeholder="Topic"
+            readonly
+          />
+          <input
+            class="field"
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required
+          />
+          <input
+            class="field"
+            type="tel"
+            name="phone"
+            placeholder="Phone Number"
+            required
+          />
+          <input
+            class="field"
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/forms.js"></script>
+  </body>
+</html>
